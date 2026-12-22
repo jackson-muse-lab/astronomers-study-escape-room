@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Astronomer's Study — Escape Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <h1>The Astronomer's Study</h1>
+      <p id="objective" class="objective">Objective: Open the desk drawer.</p>
+      <div class="hud-controls">
+        <span id="timer" class="timer" aria-label="Elapsed time">⏱ 00:00</span>
+        <button id="hint-button" type="button">💡 Hint (H)</button>
+        <button id="mute-button" type="button" aria-pressed="false">🔊 Sound on</button>
+        <button id="restart-button" type="button">↺ Restart</button>
+      </div>
+    </header>
+
+    <section id="room" class="room" aria-label="Escape room scene"></section>
+
+    <p id="narration" class="narration" aria-live="polite"></p>
+
+    <section id="inventory" class="inventory" aria-label="Inventory"></section>
+
+    <footer class="help">
+      Click objects to investigate · Tab + Enter works too · H for a hint ·
+      M to mute · number keys type on open keypads
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <div id="keypad-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="keypad-title">
+    <div class="keypad-card">
+      <h2 id="keypad-title">Keypad</h2>
+      <p id="keypad-display" class="keypad-display">· · ·</p>
+      <div id="keypad-grid" class="keypad-grid"></div>
+      <p id="keypad-message" class="keypad-message" aria-live="polite"></p>
+      <p class="keypad-help">Type digits, ⌫ deletes, Esc closes</p>
+    </div>
+  </div>
+
+  <div id="win-overlay" class="overlay win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div class="win-card">
+      <p class="win-emoji" aria-hidden="true">🌧️🚪✨</p>
+      <h2 id="win-title">You escaped!</h2>
+      <p>
+        The door swings open onto the rainy street. Behind you, the study
+        keeps its secrets — the painting, the stopped clock, and one very
+        smug astronomer.
+      </p>
+      <p id="win-stats" class="win-stats"></p>
+      <button id="play-again" type="button" class="play-again">Play again</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
